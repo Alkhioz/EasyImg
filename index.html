@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EasyImg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- TOP BAR -->
+  <header id="topbar">
+    <div class="logo">⬡ EasyImg</div>
+    <div class="canvas-size-row">
+      <span class="dim-label">W</span>
+      <input type="range" id="canvas-w-slider" min="100" max="3840" step="10" value="800" />
+      <input type="number" id="canvas-w" value="800" min="100" max="3840" />
+      <span class="dim-sep">×</span>
+      <span class="dim-label">H</span>
+      <input type="range" id="canvas-h-slider" min="100" max="2160" step="10" value="600" />
+      <input type="number" id="canvas-h" value="600" min="100" max="2160" />
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="btn-undo" title="Undo (Ctrl+Z)">↩ Undo</button>
+      <button class="btn-ghost" id="btn-redo" title="Redo (Ctrl+Y)">↪ Redo</button>
+      <button class="btn-primary" id="btn-export-copy">Copy Image</button>
+      <button class="btn-primary" id="btn-export-download">↓ Download</button>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <!-- LEFT TOOLBAR -->
+    <aside id="toolbar">
+      <div class="tool-group">
+        <button class="tool-btn active" data-tool="select" title="Select (V)">
+          <svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-4 7z"/></svg>
+          <span>Select</span>
+        </button>
+        <button class="tool-btn" data-tool="crop" title="Crop (C)">
+          <svg viewBox="0 0 24 24"><path d="M6 2v14h14M2 6h14v14" stroke-width="2" fill="none" stroke="currentColor"/></svg>
+          <span>Crop</span>
+        </button>
+        <button class="tool-btn" data-tool="pen" title="Pen Mask (P)">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Mask</span>
+        </button>
+        <button class="tool-btn" data-tool="text" title="Text (T)">
+          <svg viewBox="0 0 24 24"><text x="4" y="19" font-size="18" font-family="serif" fill="currentColor">T</text></svg>
+          <span>Text</span>
+        </button>
+      </div>
+      <div class="tool-group tool-group--add">
+        <button class="tool-btn" id="btn-add-image" title="Add Image from File">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/></svg>
+          <span>Image</span>
+        </button>
+        <button class="tool-btn" id="btn-paste-image" title="Paste from Clipboard (Ctrl+V)">
+          <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Paste</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CANVAS AREA -->
+    <main id="canvas-area">
+      <div id="canvas-scroll-container">
+        <div id="canvas-wrapper">
+          <canvas id="main-canvas"></canvas>
+          <canvas id="overlay-canvas"></canvas>
+        </div>
+      </div>
+      <div id="zoom-bar">
+        <button class="btn-ghost sm" id="btn-zoom-out">−</button>
+        <span id="zoom-label">100%</span>
+        <button class="btn-ghost sm" id="btn-zoom-in">+</button>
+        <button class="btn-ghost sm" id="btn-zoom-fit">Fit</button>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside id="right-panel">
+      <!-- LAYERS -->
+      <section class="panel-section" id="layers-section">
+        <div class="panel-header">
+          <span class="panel-title">Layers</span>
+          <button class="icon-btn" id="btn-delete-layer" title="Delete Layer">✕</button>
+        </div>
+        <ul id="layer-list"></ul>
+      </section>
+
+      <!-- PROPERTIES -->
+      <section class="panel-section" id="props-section">
+        <div class="panel-header"><span class="panel-title">Properties</span></div>
+        <div id="props-content">
+          <div class="prop-hint">Select a layer to edit its properties.</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<!-- Hidden file input -->
+<input type="file" id="file-input" accept="image/*" style="display:none" multiple />
+
+<!-- PEN TOOL INSTRUCTIONS OVERLAY -->
+<div id="pen-instructions" class="floating-tip" style="display:none">
+  <strong>Pen Mask:</strong> Click to add points · Click near first point to close ·
+  Right-click to remove last · Drag handles for Bézier curves · Enter to apply
+</div>
+
+<!-- CROP INSTRUCTIONS OVERLAY -->
+<div id="crop-instructions" class="floating-tip" style="display:none">
+  <strong>Crop:</strong> Drag to draw crop area · Enter or double-click to apply · Esc to cancel
+</div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
