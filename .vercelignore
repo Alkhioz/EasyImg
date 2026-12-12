@@ -1,0 +1,6 @@
+tests/
+scripts/
+.kilo/
+.git/
+README.md
+package.json
